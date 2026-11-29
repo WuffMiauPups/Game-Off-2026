@@ -64,6 +64,14 @@ namespace Voices.Core
         public string dayCardFormat = "DAY {0}";
         public float dayCardSeconds = 2.5f;
         public CanvasGroup blackScreen;
+
+        [Header("Thank-you screen after the last day (uses the day card, smaller)")]
+        [TextArea] public string endCardText = "Thank you for playing my Game Jam \"Voices\" Project, i hope you liked it";
+        public string endCardName = "Slimebae";
+        public int endCardFontSize = 48;
+        public float endCardLineSpacing = 1.5f;
+        [Tooltip("Stays this long, or until Space / Enter")]
+        public float endCardSeconds = 10f;
         public SpriteRenderer[] doctors;
 
         [System.Serializable]
@@ -308,9 +316,32 @@ namespace Voices.Core
             }
             else
             {
+                yield return ShowEndCard();
                 NewGame();
                 if (!string.IsNullOrEmpty(sceneAfterDay)) SceneManager.LoadScene(sceneAfterDay);
             }
+        }
+
+        // The game is over (last day played, or "# game_over"): thank-you text on the black screen.
+        IEnumerator ShowEndCard()
+        {
+            if (!dayCard || !dayCardText || string.IsNullOrEmpty(endCardText)) yield break;
+            dayCardText.fontSize = endCardFontSize;
+            dayCardText.lineSpacing = endCardLineSpacing;
+            dayCardText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            dayCardText.verticalOverflow = VerticalWrapMode.Overflow;
+            dayCardText.text = string.IsNullOrEmpty(endCardName) ? endCardText : endCardText + "\n\n\n" + endCardName;
+
+            for (float t = 0f; t < 1.5f; t += Time.deltaTime) { dayCard.alpha = t / 1.5f; yield return null; }
+            dayCard.alpha = 1f;
+            for (float t = 0f; t < endCardSeconds; t += Time.deltaTime)
+            {
+                if (t > 1f && ConfirmPressed()) break;
+                yield return null;
+            }
+            for (float t = 0f; t < 1.5f; t += Time.deltaTime) { dayCard.alpha = 1f - t / 1.5f; yield return null; }
+            dayCard.alpha = 0f;
+            yield return new WaitForSeconds(0.5f);
         }
 
         static (string key, string value) SplitTag(string tag)
