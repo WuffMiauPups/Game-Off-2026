@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Voices.Audio;
@@ -39,7 +40,18 @@ namespace Voices.UI
         {
             mainPanel.SetActive(!show);
             optionsPanel.SetActive(show);
-            (show ? options.musicSlider.gameObject : startButton.gameObject).GetComponent<Selectable>().Select();
+            DefaultSelection().Select();
+        }
+
+        Selectable DefaultSelection() => optionsPanel.activeSelf ? options.musicSlider : startButton;
+
+        // Something must always be selected, otherwise no button lights up and the keyboard does nothing.
+        // The selection is lost e.g. by a click on the background, or set too early before the EventSystem exists.
+        void Update()
+        {
+            if (ContentWarningScreen.IsShowing) return;
+            var es = EventSystem.current;
+            if (es && !es.currentSelectedGameObject) DefaultSelection().Select();
         }
 
         public void StartGame()

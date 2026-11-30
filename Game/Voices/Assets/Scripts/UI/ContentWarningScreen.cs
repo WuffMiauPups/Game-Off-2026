@@ -22,8 +22,15 @@ namespace Voices.UI
 
         static bool shown;
 
+        // True while the warning covers the menu; the menu then leaves the selection alone.
+        public static bool IsShowing { get; private set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetShown() => shown = false;
+        static void ResetShown() { shown = false; IsShowing = false; }
+
+        void Awake() => IsShowing = !shown;
+
+        void OnDisable() => IsShowing = false;
 
         IEnumerator Start()
         {
@@ -52,6 +59,7 @@ namespace Voices.UI
 
         void Finish()
         {
+            IsShowing = false;
             if (music) music.FadeIn(musicFadeSeconds);
             if (selectAfter) selectAfter.Select();
             gameObject.SetActive(false);

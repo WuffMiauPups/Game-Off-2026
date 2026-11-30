@@ -66,7 +66,7 @@ namespace Voices.Core
         public CanvasGroup blackScreen;
 
         [Header("Thank-you screen after the last day (uses the day card, smaller)")]
-        [TextArea] public string endCardText = "Thank you for playing my Game Jam \"Voices\" Project, i hope you liked it";
+        [TextArea] public string endCardText = "Thank you for playing my Game Jam project \"Voices\". I hope you liked it!";
         public string endCardName = "Slimebae";
         public int endCardFontSize = 48;
         public float endCardLineSpacing = 1.5f;

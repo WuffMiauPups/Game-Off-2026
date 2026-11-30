@@ -6407,7 +6407,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: shift to shift between voices
+  m_Text: Shift to shift between voices
 --- !u!222 &1900000014
 CanvasRenderer:
   m_ObjectHideFlags: 0

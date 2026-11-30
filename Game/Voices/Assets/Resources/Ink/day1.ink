@@ -10,21 +10,21 @@ VAR clues = 0
 === Day1 ===
 
 playerthoughts: Same room as yesterday.
-playerthoughts: Same room, but what is that smell? Something's off... 
-playerthoughts: I need to know why I even am here. I don't know anything!
+playerthoughts: Same room, but what is that smell? Something's off...
+playerthoughts: I need to know why I'm even here. I don't know anything!
 
-Head Doctor: Welcome {player_name}. This is the first consultation. 
+Head Doctor: Welcome, {player_name}. This is your first consultation.
 
 -> QuestionDay1_1
 
 === QuestionDay1_1 ===
 
-Head Doctor: Lets begin. do you recall anything from october 1995?
+Head Doctor: Let's begin. Do you recall anything from October 1995?
 
 # sfx_timer: pentap
 
 (Choice)
-* [Paranoid: No, I dont know anything.]
+* [Paranoid: No, I don't know anything.]
     ~ report_head += 0
     ~ report_old += 0
     ~ report_young += 0
@@ -32,19 +32,19 @@ Head Doctor: Lets begin. do you recall anything from october 1995?
 * [Narcissistic: What makes you think I would tell you?]
     ~ report_head += 0
     ~ report_old -= 1
-    OldDoctor: don't play smart on us.
+    Old Doctor: Don't get smart with us.
     ~ report_young += 1
     -> AnswerDay1_1
-* [Anxious: No... please i don't know anything!]
+* [Anxious: No... please, I don't know anything!]
     ~ report_head -= 1
     ~ report_old += 1
     ~ report_young += 0
     -> AnswerDay1_1
-* [Yes-Man: Yes! I... uh know... Sorry, I think I forgot.]
+* [Yes-Man: Yes! I... uh, know... Sorry, I think I forgot.]
     ~ report_head += 1
     ~ report_old -= 1
     ~ report_young += 1
-    Young Doctor: try to focus on your last memories...
+    Young Doctor: Try to focus on your last memories...
     -> AnswerDay1_1
 
 === AnswerDay1_1 ===
@@ -55,7 +55,7 @@ Head Doctor: Lets begin. do you recall anything from october 1995?
 
 === QuestionDay1_2 ===
 
-OldDoctor: On that fateful day, there was a party from one of your classmates, was that a friend of yours?
+Old Doctor: On that fateful day, one of your classmates threw a party. Was he a friend of yours?
 
 # sfx_timer: chair
 
@@ -64,21 +64,21 @@ OldDoctor: On that fateful day, there was a party from one of your classmates, w
     ~ report_head -= 1
     ~ report_old -= 1
     ~ report_young -= 1
-    HeadDoctor: Well, because in your testimony, you called Thomas your "friend".
+    Head Doctor: Well, because in your testimony, you called Thomas your "friend".
     -> AnswerDay1_2
-* [Narcissistic: are you sniffing around in my private life?]
+* [Narcissistic: Are you sniffing around in my private life?]
     ~ report_head += 0
     ~ report_old -= 1
     ~ report_young += 1
-    HeadDoctor: Well, because in your testimony, you called Thomas your "friend".
+    Head Doctor: Well, because in your testimony, you called Thomas your "friend".
     -> AnswerDay1_2
-* [Anxious: I don't know whats going on. you need to clarify!]
+* [Anxious: I don't know what's going on. You need to clarify!]
     ~ report_head += 0
     ~ report_old += 0
     ~ report_young += 1
-    HeadDoctor: Well, because in your testimony, you called Thomas your "friend".
+    Head Doctor: Well, because in your testimony, you called Thomas your "friend".
     -> AnswerDay1_2
-* [Yes-Man: Yes! I was at my friend's house]
+* [Yes-Man: Yes! I was at my friend's house.]
     ~ report_head += 1
     ~ report_old += 1
     ~ report_young += 1
@@ -86,31 +86,31 @@ OldDoctor: On that fateful day, there was a party from one of your classmates, w
 
 === AnswerDay1_2 ===
 
-OldDoctor: And you went to his parents house. According to your testimony it was a 2 story light blue house.
+Old Doctor: And you went to his parents' house. According to your testimony, it was a two-story light blue house.
 
 -> QuestionDay1_3
 
 === QuestionDay1_3 ===
 
-YoungDoctor: In your testimony, you called Chloe your date for the night. Is that correct?
+Young Doctor: In your testimony, you called Chloe your date for the night. Is that correct?
 
 (Choice)
-* [Paranoid: Nope, just a classmate. Not a date]
+* [Paranoid: Nope, just a classmate. Not a date.]
     ~ report_head += 1
     ~ report_old += 0
     ~ report_young += 1
     -> AnswerDay1_3
-* [Narcissistic: Why? jealous? we had something going on]
+* [Narcissistic: Why? Jealous? We had something going on.]
     ~ report_head += 0
     ~ report_old -= 1
     ~ report_young += 2
     -> AnswerDay1_3
-* [Anxious: I... I don't know! i guess?]
+* [Anxious: I... I don't know! I guess?]
     ~ report_head += 0
     ~ report_old -= 1
     ~ report_young += 1
     -> AnswerDay1_3
-* [Yes-Man: Yes! my Date! Chloe was my Date that night.]
+* [Yes-Man: Yes! My date! Chloe was my date that night.]
     ~ report_head -= 1
     ~ report_old += 1
     ~ report_young -= 1
@@ -122,7 +122,7 @@ YoungDoctor: In your testimony, you called Chloe your date for the night. Is tha
 
 === EndDay1 ===
 
-HeadDoctor: Sample goodbye for today.
+Head Doctor: Sample goodbye for today.
 description: Sample description, guards bring me back to my cell.
 
 // Average of the three reports. Below -2: confined for all time.
@@ -133,6 +133,6 @@ description: Sample description, guards bring me back to my cell.
 === BadBranchDayX ===
 
 # game_over
-HeadDoctor: Sample line for a bad report.
+Head Doctor: Sample line for a bad report.
 
 -> END
