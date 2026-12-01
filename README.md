@@ -8,6 +8,8 @@ You wake up strapped to a chair. Three doctors want answers about what happened 
 
 Right now it's the intro plus Day 1.
 
+**Play it on itch.io:** https://slimebae.itch.io/voices
+
 **Controls**
 - Shift: switch voice
 - Space / Enter: answer
