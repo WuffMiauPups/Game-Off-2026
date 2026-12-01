@@ -66,9 +66,10 @@ namespace Voices.UI
             ApplyFps();
         }
 
+        // The browser build leaves screen size and frame rate to the web page.
         static void ApplyScreen()
         {
-#if !UNITY_EDITOR
+#if !UNITY_EDITOR && !UNITY_WEBGL
             if (Fullscreen) Screen.SetResolution(MonitorWidth, MonitorHeight, FullScreenMode.FullScreenWindow);
             else Screen.SetResolution(GameWidth * WindowZoom, GameHeight * WindowZoom, FullScreenMode.Windowed);
 #endif
@@ -76,9 +77,11 @@ namespace Voices.UI
 
         static void ApplyFps()
         {
+#if !UNITY_WEBGL
             int fps = FpsLimit;
             QualitySettings.vSyncCount = fps == 0 ? 1 : 0;
             Application.targetFrameRate = fps > 0 ? fps : -1;
+#endif
         }
     }
 }

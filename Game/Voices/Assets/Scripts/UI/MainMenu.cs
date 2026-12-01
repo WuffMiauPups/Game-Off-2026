@@ -30,6 +30,10 @@ namespace Voices.UI
         {
             startButton.onClick.AddListener(StartGame);
             quitButton.onClick.AddListener(Quit);
+#if UNITY_WEBGL
+            // A browser tab cannot be closed by the game, so there is nothing to quit to.
+            quitButton.gameObject.SetActive(false);
+#endif
             optionsButton.onClick.AddListener(() => ShowOptions(true));
             options = optionsPanel.GetComponent<OptionsPanel>();
             options.onBack = () => ShowOptions(false);

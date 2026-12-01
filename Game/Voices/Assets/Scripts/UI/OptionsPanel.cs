@@ -62,6 +62,10 @@ namespace Voices.UI
             if (soundsLabel) MoveTop((RectTransform)soundsLabel, 82f);
             MoveTop((RectTransform)soundsSlider.transform, 82f);
 
+#if UNITY_WEBGL
+            // In the browser the web page decides the size and frame rate: only the volume options and Back.
+            MoveTop((RectTransform)backButton.transform, 100f);
+#else
             var displayButton = MakeRow(labelTemplate, displayLabel, 95f, out displayValue);
             sizeButton = MakeRow(labelTemplate, sizeLabel, 111f, out sizeValue);
             var fpsButton = MakeRow(labelTemplate, fpsLabel, 127f, out fpsValue);
@@ -81,6 +85,7 @@ namespace Voices.UI
                 RefreshDisplay();
             });
             RefreshDisplay();
+#endif
         }
 
         // One row: a label on the left and a button that shows the current value and steps to the next one.
