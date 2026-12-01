@@ -108,6 +108,9 @@ namespace Voices.Core
         public float defaultQuestionSeconds = 20f;
         [Tooltip("An answer confirmed this shortly after the timer ran out still counts")]
         public float timeoutGraceSeconds = 0.5f;
+        [Tooltip("No answer before the timer runs out: every Ink variable starting with this prefix changes by silenceReportChange")]
+        public string reportPrefix = "report_";
+        public int silenceReportChange = -1;
 
         bool shiftUsed;
         bool gameOver;
@@ -180,12 +183,22 @@ namespace Voices.Core
             string lastSpeaker = "";
             string lastText = "";
             bool lastThought = false;
+            // After a timeout: the knot of the unanswered question, and the reports before the answer was taken.
+            string silentKnot = null;
+            Dictionary<string, int> reportsBefore = null;
 
             while (true)
             {
                 while (story.canContinue)
                 {
                     string raw = story.Continue().Trim();
+                    if (silentKnot != null)
+                    {
+                        // Lines inside the taken answer are reactions to something nobody said: skip them.
+                        if (InKnot(story, silentKnot)) continue;
+                        ApplySilence(story, reportsBefore);
+                        silentKnot = null;
+                    }
                     foreach (var tag in story.currentTags)
                     {
                         var (key, value) = SplitTag(tag);
@@ -226,6 +239,12 @@ namespace Voices.Core
                     pendingInput = null;
                 }
 
+                if (silentKnot != null)
+                {
+                    ApplySilence(story, reportsBefore);
+                    silentKnot = null;
+                }
+
                 if (story.currentChoices.Count == 0)
                 {
                     yield return RunDayEnd(story);
@@ -247,9 +266,19 @@ namespace Voices.Core
 
                 if (chosenIndex < 0)
                 {
-                    // Timeout: take a "Silence:" answer if the author wrote one, otherwise the first one, uncounted.
+                    // Timeout: take a "Silence:" answer if the author wrote one. Otherwise the first answer only
+                    // moves the story on: its lines are skipped and every report gets silenceReportChange instead.
                     chosenIndex = System.Array.FindIndex(answers, a => a.voice == "silence");
-                    if (chosenIndex < 0) chosenIndex = 0;
+                    if (chosenIndex < 0)
+                    {
+                        chosenIndex = 0;
+                        string target = story.currentChoices[0].targetPath?.ToString();
+                        // Empty knot name = no lines are skipped, the reports are still set right after.
+                        silentKnot = string.IsNullOrEmpty(target) ? "" : target.Split('.')[0];
+                        reportsBefore = new Dictionary<string, int>();
+                        foreach (string name in story.variablesState)
+                            if (name.StartsWith(reportPrefix) && story.variablesState[name] is int v) reportsBefore[name] = v;
+                    }
                 }
                 story.ChooseChoiceIndex(chosenIndex);
             }
@@ -342,6 +371,21 @@ namespace Voices.Core
             for (float t = 0f; t < 1.5f; t += Time.deltaTime) { dayCard.alpha = 1f - t / 1.5f; yield return null; }
             dayCard.alpha = 0f;
             yield return new WaitForSeconds(0.5f);
+        }
+
+        // True while the story is still inside the given knot (e.g. "QuestionDay1_1" or "QuestionDay1_1.0.c-0").
+        static bool InKnot(Story story, string knot)
+        {
+            if (string.IsNullOrEmpty(knot)) return false;
+            string path = story.state.currentPathString;
+            return path != null && (path == knot || path.StartsWith(knot + "."));
+        }
+
+        // Undoes what the auto-taken answer did to the reports and applies the penalty for not answering.
+        void ApplySilence(Story story, Dictionary<string, int> before)
+        {
+            if (before == null) return;
+            foreach (var pair in before) story.variablesState[pair.Key] = pair.Value + silenceReportChange;
         }
 
         static (string key, string value) SplitTag(string tag)

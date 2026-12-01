@@ -9,8 +9,8 @@ VAR clues = 0
 
 === Day1 ===
 
-playerthoughts: Same room as yesterday.
-playerthoughts: Same room, but what is that smell? Something's off...
+description: Same room as yesterday.
+playerthoughts: But what is that smell? Something's off...
 playerthoughts: I need to know why I'm even here. I don't know anything!
 
 Head Doctor: Welcome, {player_name}. This is your first consultation.
@@ -96,9 +96,10 @@ Young Doctor: In your testimony, you called Chloe your date for the night. Is th
 
 (Choice)
 * [Paranoid: Nope, just a classmate. Not a date.]
-    ~ report_head += 1
-    ~ report_old += 0
-    ~ report_young += 1
+    ~ report_head -= 1
+    ~ report_old -= 1
+    ~ report_young += 0
+    Young Doctor: Her parents confirmed in court that you two had been dating at that point.
     -> AnswerDay1_3
 * [Narcissistic: Why? Jealous? We had something going on.]
     ~ report_head += 0
@@ -106,24 +107,80 @@ Young Doctor: In your testimony, you called Chloe your date for the night. Is th
     ~ report_young += 2
     -> AnswerDay1_3
 * [Anxious: I... I don't know! I guess?]
-    ~ report_head += 0
-    ~ report_old -= 1
-    ~ report_young += 1
+    ~ report_head += 1
+    ~ report_old += 0
+    ~ report_young += 0
     -> AnswerDay1_3
 * [Yes-Man: Yes! My date! Chloe was my date that night.]
-    ~ report_head -= 1
+    ~ report_head += 1
     ~ report_old += 1
-    ~ report_young -= 1
+    ~ report_young += 1
     -> AnswerDay1_3
 
 === AnswerDay1_3 ===
 
--> EndDay1
+-> QuestionDay1_4
 
-=== EndDay1 ===
+=== QuestionDay1_4 ===
 
-Head Doctor: Sample goodbye for today.
-description: Sample description, guards bring me back to my cell.
+Old Doctor: Was attacking your partner your personal choice without any influence?
+
+(Choice)
+* [Paranoid: No, I was influenced at that point.]
+    ~ report_head += 2
+    ~ report_old -= 1
+    ~ report_young += 2
+    -> AnswerDay1_4
+* [Narcissistic: I couldn't stand her anymore.]
+    ~ report_head -= 1
+    ~ report_old += 1
+    ~ report_young -= 1
+    -> AnswerDay1_4
+* [Anxious: I did not attack anyone! You are mistaking me for someone else!]
+    ~ report_head -= 1
+    ~ report_old -= 1
+    ~ report_young -= 1
+    -> AnswerDay1_4
+* [Yes-Man: Yes, it was!]
+    ~ report_head -= 2
+    ~ report_old -= 2
+    ~ report_young -= 2
+    -> AnswerDay1_4
+
+=== AnswerDay1_4 ===
+
+-> QuestionDay1_5
+
+=== QuestionDay1_5 ===
+
+Head Doctor: Were you under the influence of alcohol or any other drugs?
+
+(Choice)
+* [Paranoid: No, I do not consume any drugs.]
+    ~ report_head += 1
+    ~ report_old += 1
+    ~ report_young += 2
+    -> AnswerDay1_5
+* [Narcissistic: Is that not in your testimony as well?]
+    ~ report_head -= 1
+    ~ report_old -= 2
+    ~ report_young += 1
+    -> AnswerDay1_5
+* [Anxious: It was peer pressure!]
+    ~ report_head -= 1
+    ~ report_old -= 1
+    ~ report_young -= 1
+    -> AnswerDay1_5
+* [Yes-Man: Yes! I drink quite a lot.]
+    ~ report_head -= 1
+    ~ report_old -= 1
+    ~ report_young -= 2
+    Young Doctor: We asked your parents. They said they are sure you do not consume any drugs.
+    -> AnswerDay1_5
+
+=== AnswerDay1_5 ===
+
+Head Doctor: I think that's it for today. Thank you for cooperating with us.
 
 // Average of the three reports. Below -2: confined for all time.
 { (report_head + report_old + report_young) / 3.0 < -2: -> BadBranchDayX }
@@ -133,6 +190,7 @@ description: Sample description, guards bring me back to my cell.
 === BadBranchDayX ===
 
 # game_over
-Head Doctor: Sample line for a bad report.
+Head Doctor: We hoped for the truth...
+Head Doctor: You will be staying here until further notice.
 
 -> END

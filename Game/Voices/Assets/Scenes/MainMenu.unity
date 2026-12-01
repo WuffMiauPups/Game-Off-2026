@@ -1500,7 +1500,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Content warning: this game contains violence and mental illness.'
+  m_Text: 'Content warning: this game contains violence, mental illness, and references to drug and alcohol use.'
 --- !u!222 &741254329
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3549,7 +3549,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Content warning: this game contains violence and mental illness.'
+  m_Text: 'Content warning: this game contains violence, mental illness, and references to drug and alcohol use.'
 --- !u!222 &2001388935
 CanvasRenderer:
   m_ObjectHideFlags: 0

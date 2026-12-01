@@ -12,6 +12,8 @@ namespace Voices.Audio
         public AudioSource heartbeat;
         [Tooltip("Fades out when the day ends. Empty = the child object 'Music'.")]
         public AudioSource music;
+        [Tooltip("Room sound, fades out together with the music when the day ends. Empty = the child object 'Ambience'.")]
+        public AudioSource ambience;
         public AudioClip shift;
         [Range(0f, 1f)] public float shiftVolume = 0.45f;
         public AudioClip dayEnd;
@@ -79,6 +81,11 @@ namespace Voices.Audio
                 var child = transform.Find("Music");
                 if (child) music = child.GetComponent<AudioSource>();
             }
+            if (!ambience)
+            {
+                var child = transform.Find("Ambience");
+                if (child) ambience = child.GetComponent<AudioSource>();
+            }
             // Separate sources so overlapping sounds can each have their own pitch.
             for (int i = 0; i < Voices; i++)
             {
@@ -110,22 +117,42 @@ namespace Voices.Audio
             return pitchSteps[step];
         }
 
-        // Slowly fades the music out after the last line of the day.
+        // Slowly fades the music and the room sound out after the last line of the day,
+        // so the thank-you screen is silent.
         public IEnumerator FadeOutMusic(float seconds)
         {
-            if (!music) yield break;
-            float from = music.volume;
+            float musicFrom = music ? music.volume : 0f;
+            float ambienceFrom = ambience ? ambience.volume : 0f;
             for (float t = 0f; t < seconds; t += Time.deltaTime)
             {
-                music.volume = Mathf.Lerp(from, 0f, t / seconds);
+                float k = 1f - t / seconds;
+                if (music) music.volume = musicFrom * k;
+                if (ambience) ambience.volume = ambienceFrom * k;
                 yield return null;
             }
-            music.volume = 0f;
+            if (music) music.Stop();
+            if (ambience) ambience.Stop();
         }
 
         public void PlayShift() => PlayClip(shift, shiftVolume);
 
-        public void PlayDayEnd() => PlayClip(dayEnd);
+        // The gong rings out into the next day: it has its own object that survives the scene change
+        // and removes itself when the sound is over, so loading Day 1 no longer cuts it off.
+        public void PlayDayEnd()
+        {
+            if (!dayEnd) return;
+            var go = new GameObject("DayEndGong");
+            DontDestroyOnLoad(go);
+            var src = go.AddComponent<AudioSource>();
+            src.playOnAwake = false;
+            src.spatialBlend = 0f;
+            src.outputAudioMixerGroup = oneShots.outputAudioMixerGroup;
+            src.clip = dayEnd;
+            src.volume = oneShots.volume;
+            src.pitch = NextPitch();
+            src.Play();
+            Destroy(go, dayEnd.length / src.pitch + 0.2f);
+        }
 
         public void Play(string name)
         {
