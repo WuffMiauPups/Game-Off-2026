@@ -14,6 +14,8 @@ namespace Voices.UI
         public TypewriterText answer;
         public Text shiftHint;
         public RectTransform timerFill;
+        [Tooltip("Off = the timer runs without a visible bar; only the heartbeat tells the time.")]
+        public bool showTimerBar = false;
 
         public Color timerNormal = new Color32(0x7a, 0x72, 0x72, 0xff);
         public Color timerDanger = new Color32(0x9e, 0x1b, 0x22, 0xff);
@@ -46,7 +48,7 @@ namespace Voices.UI
 
         public void SetShiftHint(bool visible) => shiftHint.enabled = visible;
 
-        public void SetTimerVisible(bool visible) => timerFill.parent.gameObject.SetActive(visible);
+        public void SetTimerVisible(bool visible) => timerFill.parent.gameObject.SetActive(visible && showTimerBar);
 
         // faceSprite may be null while a voice has no art yet; the grey placeholder box stays visible.
         public void SetVoice(string displayName, Sprite faceSprite, string text, bool withGlitch)
